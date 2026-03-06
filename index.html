@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPD Academy | Stage I</title>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            background: #161b22;
+            max-width: 850px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 12px;
+            border-top: 6px solid #1d4ed8;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+        #timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+            padding: 12px 25px;
+            font-size: 26px;
+            font-weight: bold;
+            border-radius: 8px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+        }
+        .hidden { display: none !important; }
+        h1 { color: #3b82f6; letter-spacing: 3px; margin-bottom: 5px; text-transform: uppercase; }
+        p.subtitle { color: #64748b; font-weight: bold; margin-bottom: 30px; }
+        
+        #start-screen input {
+            padding: 15px;
+            width: 70%;
+            background: #0d1117;
+            border: 1px solid #3b82f6;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 25px;
+            outline: none;
+        }
+        button {
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        button:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4); }
+        
+        .questions { text-align: left; margin-top: 40px; }
+        .q-group { margin-bottom: 35px; background: #1c232d; padding: 20px; border-radius: 8px; border-left: 4px solid #3b82f6; }
+        label { display: block; margin-bottom: 12px; font-weight: bold; color: #cbd5e1; font-size: 15px; }
+        textarea {
+            width: 100%;
+            height: 100px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #f8fafc;
+            padding: 12px;
+            border-radius: 5px;
+            resize: vertical;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="timer">⏱️ 10:00</div>
+
+    <div class="container">
+        <header>
+            <h1>🏙️ Chicago Police Academy</h1>
+            <p class="subtitle">OFFICIAL RECRUITMENT | THEORY EXAM STAGE I</p>
+            <hr style="border: 0; border-top: 1px solid #30363d; margin: 25px 0;">
+        </header>
+
+        <div id="start-screen">
+            <p style="margin-bottom: 15px;">Aby rozpocząć egzamin, podaj swój identyfikator Discord:</p>
+            <input type="text" id="discord-nick" placeholder="np. krissvrr3#0000">
+            <br>
+            <button onclick="startExam()">🛡️ Rozpocznij Egzamin</button>
+        </div>
+
+        <div id="exam-area" class="hidden">
+            <div class="questions">
+                <div class="q-group">
+                    <label>1. 🚔 Opisz procedurę Traffic Stop i wyjaśnij cel dotykania bagażnika pojazdu:</label>
+                    <textarea class="answer" data-question="Procedura 10-11 i bagażnik"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>2. 🔫 Czym różni się Felony Stop (Zatrzymanie wysokiego ryzyka) od zwykłego Traffic Stopu?</label>
+                    <textarea class="answer" data-question="Różnica Felony vs Traffic Stop"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>3. 🚨 Co oznacza status 'Code 0' i jakie działania musi podjąć każda jednostka na służbię?</label>
+                    <textarea class="answer" data-question="Znaczenie i procedury Code 0"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>4. ⚖️ Kiedy policjant może przerwać pościg, a kiedy nie:</label>
+                    <textarea class="answer" data-question="Pełna formułka Praw Mirandy"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>5. 👊 Wyjaśnij zasady gradacji środków przymusu bezpośredniego (Use of Force Continuum):</label>
+                    <textarea class="answer" data-question="Gradacja środków przymusu"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>6. 🔍 Co to jest Terry Frisk i w jakich okolicznościach oficer ma prawo go wykonać?</label>
+                    <textarea class="answer" data-question="Terry Frisk - definicja i użycie"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>7. 💀 Kiedy oficer CPD ma prawo użyć siły zabójczej (Deadly Force)? Podaj 3 przykłady:</label>
+                    <textarea class="answer" data-question="Kiedy można użyć Deadly Force"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>8. 🎖️ Opisz na czym polega struktura dowodzenia (Chain of Command)</label>
+                    <textarea class="answer" data-question="Chain of Command CPD"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>9. 🚁 Co oznacza skrót L.O.W. i jakie kluczowe informacje podajemy podczas pościgu (10-80)?</label>
+                    <textarea class="answer" data-question="L.O.W. i meldunki w pościgu"></textarea>
+                </div>
+                <div class="q-group">
+                    <label>10. 🚙 Jakie są główne obowiązki jednostki Secondary podczas trwania pościgu?</label>
+                    <textarea class="answer" data-question="Zadania jednostki Secondary"></textarea>
+                </div>
+            </div>
+            <button onclick="sendToDiscord()" id="send-btn">📤 Wyślij Arkusz Do FTO</button>
+        </div>
+    </div>
+
+    <script>
+        const WEBHOOK_URL = "https://discord.com/api/webhooks/1477265111226908716/dzgfyrzqDeKQwgii3R6WoZpmL_9ej1lYCBkR6iITL4FNY1dJWyyGLy0RnVn914rpewu1";
+        let timeLeft = 600;
+        let timerStarted = false;
+
+        function startExam() {
+            const nick = document.getElementById('discord-nick').value.trim();
+            if (nick.length < 3) {
+                alert("❌ BŁĄD: Musisz podać poprawny nick Discord!");
+                return;
+            }
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('exam-area').classList.remove('hidden');
+            document.getElementById('timer').style.display = 'block';
+            
+            if (!timerStarted) {
+                timerStarted = true;
+                const countdown = setInterval(() => {
+                    timeLeft--;
+                    let min = Math.floor(timeLeft / 60);
+                    let sec = timeLeft % 60;
+                    document.getElementById('timer').textContent = `⏱️ ${min}:${sec < 10 ? '0' : ''}${sec}`;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(countdown);
+                        alert("⚠️ CZAS MINĄŁ! Arkusz zostanie wysłany automatycznie.");
+                        sendToDiscord();
+                    }
+                }, 1000);
+            }
+        }
+
+        function sendToDiscord() {
+            const nick = document.getElementById('discord-nick').value.trim();
+            const answers = document.querySelectorAll('.answer');
+            let embedFields = [];
+
+            answers.forEach((box, index) => {
+                const questionTitle = box.getAttribute('data-question');
+                const answerText = box.value.trim() || "*Brak odpowiedzi*";
+                
+                embedFields.push({
+                    name: `📝 Pytanie ${index + 1}: ${questionTitle}`,
+                    value: answerText,
+                    inline: false
+                });
+            });
+
+            // Wysyłamy w paczkach, bo Discord ma limit 25 pól i 6000 znaków
+            const data = {
+                username: "CPD ACADEMY SYSTEM",
+                avatar_url: "https://i.imgur.com/vI59X6y.png",
+                embeds: [{
+                    title: "🔵 NOWY ARKUSZ EGZAMINACYJNY (STAGE I)",
+                    description: `**Kandydat:** \`${nick}\`\n**Status:** Oczekiwanie na sprawdzenie przez FTO\n▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬`,
+                    color: 23295,
+                    fields: embedFields,
+                    footer: { text: "Chicago Police Department | Recruitment System" },
+                    timestamp: new Date()
+                }]
+            };
+
+            fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                alert("✅ EGZAMIN WYSŁANY! Powodzenia, rekrucie.");
+                location.reload();
+            })
+            .catch(err => alert("❌ Błąd wysyłki na Discord. Powiadom zarząd!"));
+        }
+    </script>
+</body>
+</html>
