@@ -1,6 +1,6 @@
 const WEBHOOK_URL = "https://discord.com/api/webhooks/1477265111226908716/dzgfyrzqDeKQwgii3R6WoZpmL_9ej1lYCBkR6iITL4FNY1dJWyyGLy0RnVn914rpewu1";
 
-let timeLeft = 600; 
+let timeLeft = 900; 
 let timerInterval;
 
 const startBtn = document.getElementById('start-btn');
